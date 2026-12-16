@@ -39,7 +39,7 @@ kbd{font:600 11px/1 var(--sans);border:1px solid currentColor;border-radius:5px;
 /* ---------- app shell ---------- */
 .app{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 .side{display:none}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#faf7f2 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");border-top:1px solid var(--line2);display:grid;grid-template-columns:repeat(4,1fr);padding:8px 6px calc(8px + env(safe-area-inset-bottom))}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#faf7f2 url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .38  0 0 0 0 .3  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");border-top:1px solid var(--line2);display:grid;grid-template-columns:repeat(5,1fr);padding:8px 4px calc(8px + env(safe-area-inset-bottom))}
 .tabbar button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--faint);min-height:48px;position:relative}
 .tabbar button.on{color:var(--ink);font-weight:700}
 .tabbar button.on::after{content:"";position:absolute;bottom:-4px;width:5px;height:5px;border-radius:50%;background:var(--pink)}
@@ -247,6 +247,83 @@ textarea.code{width:100%;height:96px;border:1.5px solid var(--line);border-radiu
 .toast.show{opacity:.94}
 @media(min-width:1024px){.toast{bottom:28px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* grammar */
+.gstack{display:grid;gap:14px}
+@media(min-width:1024px){.gstack{max-width:860px}}
+.lv.soon{opacity:.45;cursor:default;border-top-color:var(--line)}.lv.soon b{color:var(--faint)}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.games{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.game{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;border:1px solid var(--line);border-radius:14px;padding:14px;background:#fff;min-height:150px;transition:border-color .15s,transform .15s}
+.game:hover{border-color:var(--pink);transform:translateY(-1px)}
+.game .gi{width:38px;height:38px;border-radius:11px;background:var(--pink-soft);color:var(--pink);display:grid;place-items:center;margin-bottom:4px}
+.game b{font-size:15px}.game small{font-size:12.5px;color:var(--muted);line-height:1.4;flex:1}.game em{font-style:normal;font-size:12px;font-weight:600;color:var(--pink-ink)}
+.cfs{display:flex;flex-wrap:wrap;gap:8px}
+.cf{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;background:#fff}
+.cf b{font-size:20px}.cf span{font-size:12px;color:var(--faint)}.cf:hover{border-color:var(--pink)}
+.cf.all{font-weight:600;font-size:14px;border-style:dashed}
+.glist button.r.gp{grid-template-columns:2em minmax(0,1fr) auto;gap:2px 10px}
+.gp .no{grid-row:span 2;font-size:13px;font-weight:700;color:var(--faint);text-align:right}
+.gp .t2{font-weight:600;font-size:15px}
+.gp .pt{grid-column:2;font-size:13px;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gp .st{grid-row:1/3;grid-column:3;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 9px;background:var(--soft);color:var(--muted)}
+.gp .st.ok{background:#e6f4ea;color:#2b7a3d}.gp .st.bad{background:var(--pink-soft);color:var(--pink-ink)}
+.gnote{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:#fff;font-weight:600;font-size:14.5px}
+.gnote .ic{color:var(--pink)}.gnote span{flex:1}.gnote:hover{border-color:var(--pink)}
+/* point card */
+.gpt .gtitle{font-size:20px;font-weight:700;letter-spacing:-.01em}
+.gpt .pat{margin-top:10px;padding:10px 14px;border-radius:12px;background:var(--pink-soft);color:var(--pink-ink);font-weight:600;font-size:15px;line-height:1.5}
+.gexp{margin:12px 0 4px;color:var(--ink2);line-height:1.6;font-size:15px}
+.gex{display:grid;gap:10px;margin-top:12px}
+.gex .x{display:flex;gap:10px;align-items:flex-start;border-top:1px dashed var(--line);padding-top:10px}
+.gex .say{flex:none;width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink2)}
+.gex .z{font-size:20px;line-height:1.35}.gex .py{font-size:13px;color:var(--pink-ink)}.gex .v{font-size:14px;color:var(--muted)}
+/* overlay */
+.gx .gx-score{font-weight:700;font-size:14px;color:var(--pink-ink)}
+.gx-body{flex:1;display:flex;flex-direction:column;margin-top:14px}
+.gcard{position:relative;border:1.5px solid var(--line);border-radius:22px;background:#fff;padding:22px 20px;flex:1;display:flex;flex-direction:column;gap:14px}
+.gcard>.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.03em;color:var(--pink-ink);background:var(--pink-soft);border-radius:99px;padding:4px 10px}
+.gq{font-size:clamp(26px,7vw,36px);line-height:1.5;text-align:center;margin:auto 0}
+.gq.big{font-size:clamp(28px,8vw,42px)}
+.blank{display:inline-block;min-width:1.6em;border-bottom:3px solid var(--pink);color:var(--pink);margin:0 .1em;text-align:center}
+.blank.right{color:#2b7a3d;border-color:#2b7a3d}.blank.wrong{color:#c92a2a;border-color:#c92a2a}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px}
+.opts button{min-height:58px;border:1.5px solid var(--line);border-radius:14px;font-size:24px;background:#fff}
+.opts button:hover:not(:disabled){border-color:var(--ink2)}
+.right{border-color:#2b8a3e!important;background:#ebf7ee!important;color:#1e6b31}
+.wrong{border-color:#e03131!important;background:#fdecec!important;color:#b02525}
+.gfb{display:grid;gap:8px}
+.res{font-weight:700;font-size:16px}.res.ok{color:#2b7a3d}.res.bad{color:#c92a2a}
+.why{font-size:14px;color:var(--ink2);line-height:1.55}
+.right-ans{font-size:22px;font-weight:600}
+.gfb .next{justify-self:stretch;margin-top:4px}
+.btn.sm{min-height:38px;font-size:13px;padding:0 12px;justify-self:start}
+.gvi{font-size:16px;color:var(--ink2);text-align:center}
+.ansline{min-height:84px;border:1.5px dashed var(--pink-line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;justify-content:center}
+.ansline .ph{font-size:13px;color:var(--faint);align-self:center;margin:auto}
+.ansline.right{border-style:solid}.ansline.wrong{border-style:solid}
+.bank{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;min-height:60px}
+.tile{display:flex;flex-direction:column;align-items:center;min-width:52px;padding:6px 12px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:12px;background:#fff}
+.tile span{font-size:24px;line-height:1.25}.tile small{font-size:11px;color:var(--pink-ink)}
+.ansline .tile{border-color:var(--pink-line)}
+.gtime{height:6px;border-radius:9px;background:var(--line2);overflow:hidden}.gtime i{display:block;height:100%;background:var(--pink);width:100%;transition:width .1s linear}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:auto 0}
+.chipz{font-size:26px;padding:8px 14px;border:1.5px solid var(--line);border-bottom-width:3px;border-radius:12px;background:#fff;min-height:56px}
+.chipz:hover:not(:disabled){border-color:var(--ink2)}
+.pun{font-size:26px;align-self:flex-end;color:var(--muted)}
+.tf{transition:background .15s,border-color .15s}
+.flash-ok{background:#ebf7ee;border-color:#2b8a3e}.flash-bad{background:#fdecec;border-color:#e03131}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}
+@media(min-width:700px){.mgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mc{min-height:96px;border-radius:14px;border:1.5px solid var(--line);background:var(--pink-soft);color:var(--pink-line);font:700 28px/1.2 var(--zh);padding:8px;display:grid;place-items:center;transition:transform .2s,background .2s}
+.mc.up{background:#fff;color:var(--ink);font:600 14px/1.35 var(--sans);transform:rotateY(0)}
+.mc.up.z span{font:500 17px/1.4 var(--zh)}
+.mc.done{border-color:#2b8a3e;background:#ebf7ee;opacity:.75}
+.center{text-align:center}
+.gend .rec{margin-top:10px;font-weight:700;color:var(--pink)}
+.gmiss{margin-top:18px;text-align:left;border-top:1px solid var(--line2);padding-top:12px;display:grid;gap:10px}
+.gmiss h3{margin:0;font-size:14px;color:var(--muted)}
+.gmiss .z{font-size:18px}.gmiss .v{font-size:13px;color:var(--muted)}
+.gend .grade{width:100%}
 </style>
 </head>
 <body>
@@ -269,6 +346,7 @@ textarea.code{width:100%;height:96px;border:1.5px solid var(--line);border-radiu
   <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
 </svg>
 
@@ -278,6 +356,7 @@ textarea.code{width:100%;height:96px;border:1.5px solid var(--line);border-radiu
     <div class="langs" data-langs></div>
     <nav class="nav">
       <button data-go="home"><svg class="ic"><use href="#i-home"/></svg>Trang chủ<span class="badge" data-due hidden></span></button>
+      <button data-go="grammar"><svg class="ic"><use href="#i-pen"/></svg>Ngữ pháp<span class="badge" data-gdue hidden></span></button>
       <button data-go="stars"><svg class="ic"><use href="#i-star"/></svg>Từ khó</button>
       <button data-go="search"><svg class="ic"><use href="#i-search"/></svg>Tìm từ<kbd>/</kbd></button>
       <button data-go="stats"><svg class="ic"><use href="#i-chart"/></svg>Thống kê</button>
@@ -288,6 +367,7 @@ textarea.code{width:100%;height:96px;border:1.5px solid var(--line);border-radiu
 
   <main>
     <section class="view" id="v-home"></section>
+    <section class="view" id="v-grammar" hidden></section>
     <section class="view" id="v-stars" hidden></section>
     <section class="view" id="v-search" hidden>
       <div class="head"><div><h1>Tìm từ</h1><div class="sub" id="searchSub"></div></div></div>
@@ -301,6 +381,7 @@ textarea.code{width:100%;height:96px;border:1.5px solid var(--line);border-radiu
 
 <nav class="tabbar">
   <button data-go="home"><svg class="ic"><use href="#i-home"/></svg>Trang chủ<span class="badge" data-due hidden></span></button>
+  <button data-go="grammar"><svg class="ic"><use href="#i-pen"/></svg>Ngữ pháp<span class="badge" data-gdue hidden></span></button>
   <button data-go="stars"><svg class="ic"><use href="#i-star"/></svg>Từ khó</button>
   <button data-go="search"><svg class="ic"><use href="#i-search"/></svg>Tìm từ</button>
   <button data-go="stats"><svg class="ic"><use href="#i-chart"/></svg>Thống kê</button>
@@ -331,6 +412,16 @@ textarea.code{width:100%;height:96px;border:1.5px solid var(--line);border-radiu
     <span class="m-only">Vuốt phải: nhớ · trái: chưa</span>
     <button id="sNext">Bỏ qua<svg class="ic s"><use href="#i-right"/></svg></button>
   </div>
+</div></div>
+
+<div class="session gx" id="gx" role="dialog" aria-modal="true" aria-label="Ngữ pháp"><div class="s-wrap">
+  <div class="s-top">
+    <button class="s-close" id="gxClose"><svg class="ic s"><use href="#i-x"/></svg>Thoát<kbd class="d-only">Esc</kbd></button>
+    <div class="s-prog"><i id="gxProg"></i></div>
+    <span class="s-count" id="gxCount"></span>
+  </div>
+  <div class="s-sub"><span id="gxLabel"></span><span class="gx-score" id="gxScore"></span></div>
+  <div class="gx-body" id="gxBody"></div>
 </div></div>
 
 <div class="sheet" id="sheet"><div class="box" id="sheetBox"></div></div>
@@ -408,7 +499,7 @@ function newCount(k){const d=cache[g][k]||[];let n=0;for(const c of d)if(!srs[g]
 function nextDue(){const t=today();let d=Infinity,n=0;for(const r of Object.values(srs[g]))if(r.d>t){if(r.d<d){d=r.d;n=1}else if(r.d===d)n++}return d===Infinity?null:{d,n}}
 
 // ---------- routing ----------
-const VIEWS=["home","stars","search","stats","settings"];
+const VIEWS=["home","grammar","stars","search","stats","settings"];
 let view="home";
 function go(v){
   if(!VIEWS.includes(v))v="home";view=v;
@@ -426,7 +517,7 @@ function chrome(){
   document.querySelectorAll("[data-due]").forEach(el=>{el.hidden=!total;el.textContent=total>99?"99+":total});
   document.querySelectorAll("[data-streak]").forEach(el=>el.innerHTML=`<b>${streak()} ngày</b> liên tiếp`);
 }
-function render(){chrome();({home:renderHome,stars:renderStars,search:()=>{},stats:renderStats,settings:renderSettings})[view]()}
+function render(){chrome();gBadge();({home:renderHome,grammar:renderGrammar,stars:renderStars,search:()=>{},stats:renderStats,settings:renderSettings})[view]()}
 
 // ---------- home ----------
 function todayPlan(){const {total}=dueMap();const fresh=Math.min(newRoom(),newCount(cur[g]));return{due:total,fresh,all:total+fresh}}
@@ -453,7 +544,7 @@ function renderHome(){
     <div class="langs mobile-langs m-only" data-langs>${langsHtml()}</div>
     <div class="head"><div><h1>Hôm nay</h1><div class="sub">${ds} · ${esc(cfg.exam)}</div></div>
       <div style="display:flex;gap:4px;align-items:center" class="m-only"><span class="chip">${icon("flame","s")}${streak()}</span><button class="iconbtn" data-go="settings" aria-label="Cài đặt">${icon("gear")}</button></div></div>
-    <div class="home-grid"><div class="col">${hero}
+    <div class="home-grid"><div class="col">${hero}${gNote()}
       <div class="panel"><h2>Cấp độ <small>Chạm để học, ôn hoặc xem toàn bộ</small></h2><div class="levels">${lv}</div></div>
       <div class="panel"><h2>Lịch ôn 7 ngày tới <small>mọi cấp</small></h2>${forecast(7)}</div></div>
       <div class="col">${streakPanel()}${wodPanel()}</div></div>`;
@@ -699,7 +790,11 @@ function checkTyped(){
 
 // ---------- events ----------
 document.addEventListener("click",e=>{
-  const t=e.target.closest("button,[data-word]");if(!t||t.closest("#session"))return;
+  const t=e.target.closest("button,[data-word]");if(!t||t.closest("#session,#gx"))return;
+  if(t.dataset.gx){gxStart(t.dataset.gx,{...t.dataset});return}
+  if(t.dataset.glv){gcur[g]=t.dataset.glv;store("fc_glvl_"+g,gcur[g]);renderGrammar();return}
+  if(t.dataset.gp){openPoint(t.dataset.gp);return}
+  if(t.dataset.sayz){speak(t.dataset.sayz);return}
   if(t.dataset.go){go(t.dataset.go);return}
   if(t.dataset.lang){setLang(t.dataset.lang);return}
   if(t.dataset.level){openLevel(t.dataset.level);return}
@@ -749,6 +844,7 @@ $("sCard").addEventListener("submit",e=>{e.preventDefault();checkTyped()});
 document.addEventListener("keydown",e=>{
   const typing=["INPUT","TEXTAREA","SELECT"].includes(e.target.tagName);
   if($("sheet").classList.contains("open")){if(e.key==="Escape")closeSheet();return}
+  if(X.open){gxKey(e);return}
   if(S.open){
     if(e.key==="Escape"){closeSession();return}
     if(typing)return;
@@ -767,10 +863,286 @@ document.addEventListener("keydown",e=>{
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(LANGS[h]){setLang(h);go("home")}else if(VIEWS.includes(h)&&h!==view)go(h)});
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
+// ---------- grammar ----------
+const GLV={zh:["1"],es:[]}; // levels whose grammar data exists
+const GR={zh:{},es:{}};
+const gsrs={zh:load("fc_gsrs_zh",{}),es:load("fc_gsrs_es",{})};
+const gbest=load("fc_gbest",{});
+const gcur={zh:String(load("fc_glvl_zh","1")),es:"A1"};
+if(!GLV.zh.includes(gcur.zh))gcur.zh="1";
+const GNEW=3; // new grammar points per day
+const PUN=/^[，。？！：；、]$/;
+const saveG=()=>store("fc_gsrs_"+g,gsrs[g]);
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const zj=s=>s.split(" ").join("");
+const pj=s=>s.replace(/ ?([，。？！：；、])/g,m=>({"，":",","。":".","？":"?","！":"!","：":":","；":";","、":","})[m.trim()]);
+function gLoad(k,l=g){
+  if(GR[l][k])return Promise.resolve(GR[l][k]);
+  return fetch(`data/gr-${l}-${k}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{d.pts.forEach(p=>p.lv=k);GR[l][k]=d;return d});
+}
+const gLvPts=k=>GR[g][k]?GR[g][k].pts:[];
+function gLog(){const t=today(),k="g"+g;log[t]=log[t]||{};log[t][k]=log[t][k]||{n:0,r:0};return log[t][k]}
+function gDueList(){const t=today(),out=[];for(const k of GLV[g])for(const p of gLvPts(k)){const r=gsrs[g][p.id];if(r&&r.d<=t)out.push(p)}return out}
+function gNewList(){const t=today(),x=log[t]&&log[t]["g"+g],room=Math.max(0,GNEW-(x?x.n:0));return gLvPts(gcur[g]).filter(p=>!gsrs[g][p.id]).slice(0,room)}
+const gKnown=p=>{const r=gsrs[g][p.id];return !!r&&r.r>=1};
+function gStat(k){const pts=gLvPts(k);return{n:pts.filter(gKnown).length,t:pts.length}}
+function gGrade(p,ok){
+  const t=today(),r=gsrs[g][p.id],dl=gLog();if(!r)dl.n++;else dl.r++;
+  if(ok){const step=r?Math.min(r.r||0,IV.length-1):0;gsrs[g][p.id]={r:(r?r.r:0)+1,i:IV[step],d:t+IV[step]}}
+  else gsrs[g][p.id]={r:0,i:0,d:t+1};
+  saveG();store("fc_log",log);
+}
+function gBadge(){const n=GLV[g].length?gDueList().length:0;document.querySelectorAll("[data-gdue]").forEach(el=>{el.hidden=!n;el.textContent=n})}
+
+function gNote(){if(!GLV[g].length||!GR[g][gcur[g]])return "";const n=gDueList().length+gNewList().length;
+  return n?`<button class="gnote" data-go="grammar">${icon("pen")}<span>Ngữ pháp hôm nay: ${n} điểm</span>${icon("right","s")}</button>`:""}
+// ---------- grammar view ----------
+const GAMES=[
+  {k:"tf",n:"Đua 60 giây",d:"Câu đúng hay sai? Trả lời nhanh, đúng liên tiếp để nhân điểm.",ic:"clock"},
+  {k:"hunt",n:"Săn lỗi sai",d:"Mỗi câu có một chỗ sai. Chạm đúng chữ sai.",ic:"search"},
+  {k:"order",n:"Xếp câu tính giờ",d:"Xếp các khối từ thành câu đúng trước khi hết giờ.",ic:"list"},
+  {k:"match",n:"Lật thẻ ghép cặp",d:"Lật thẻ, ghép điểm ngữ pháp với câu ví dụ của nó.",ic:"cards"},
+];
+const bestTxt=k=>{const b=gbest[g+"-"+gcur[g]+"-"+k];if(b==null)return "Chưa chơi";return k==="match"?`Kỷ lục: ${b} lượt`:k==="order"?`Kỷ lục: ${b} sao`:`Kỷ lục: ${b} điểm`};
+function renderGrammar(){
+  const cfg=L(),el=$("v-grammar");
+  const head=`<div class="langs mobile-langs m-only" data-langs>${langsHtml()}</div><div class="head"><div><h1>Ngữ pháp</h1><div class="sub">${esc(cfg.exam)} · theo đề cương chính thức</div></div></div>`;
+  if(!GLV[g].length){el.innerHTML=head+`<div class="panel empty">Phần ngữ pháp ${esc(cfg.name)} đang được soạn. Hiện đã có ngữ pháp tiếng Trung.</div>`;return}
+  if(!GR[g][gcur[g]]){el.innerHTML=head+`<div class="panel empty">Đang tải…</div>`;gLoad(gcur[g]).then(()=>{if(view==="grammar")renderGrammar()}).catch(()=>{el.innerHTML=head+`<div class="panel empty">Không tải được dữ liệu ngữ pháp. Kiểm tra kết nối rồi thử lại.</div>`});return}
+  const due=gDueList(),fresh=gNewList(),all=due.length+fresh.length,d=GR[g][gcur[g]],s=gStat(gcur[g]);
+  const hero=all?`<div class="today" data-seal="法"><div class="row"><div><div class="n">${all}<small>điểm ngữ pháp hôm nay</small></div>
+      <div class="meta"><span>${icon("review","s")}${due.length} ôn tập</span><span>${icon("book","s")}${fresh.length} điểm mới · ${esc(cfg.label(gcur[g]))}</span></div></div>
+      <div class="acts"><button class="btn primary" data-gx="study">${icon("play","s")}Học ngữ pháp</button></div></div></div>`
+    :`<div class="today done" data-seal="法"><div class="row"><div><div class="n">Xong ngữ pháp hôm nay</div><div class="meta"><span>Mỗi ngày học ${GNEW} điểm mới, cộng các điểm đến hạn ôn</span></div></div>
+      <div class="acts"><button class="btn primary" data-gx="study" data-more="1">${icon("plus","s")}Học thêm ${GNEW} điểm</button></div></div></div>`;
+  const lvs=cfg.levels.map(k=>{const has=GLV[g].includes(k),st=has&&GR[g][k]?gStat(k):null;
+    return `<button class="lv${k===gcur[g]?" current":""}${has?"":" soon"}" data-glv="${k}" style="--lc:${lc(k)}" ${has?"":"disabled"}><b>${esc(cfg.label(k))}</b><small>${has?(st?`${st.n} / ${st.t} điểm`:"…"):"Sắp có"}</small><div class="bar"><i style="width:${st&&st.t?Math.max(st.n?2:0,st.n/st.t*100):0}%"></i></div></button>`}).join("");
+  const games=GAMES.map(x=>`<button class="game" data-gx="${x.k}"><span class="gi">${icon(x.ic)}</span><b>${x.n}</b><small>${x.d}</small><em>${bestTxt(x.k)}</em></button>`).join("");
+  const conf=d.cf.map((c,i)=>`<button class="cf" data-gx="conf" data-i="${i}"><b class="zh-t">${esc(c.a)}</b><span>hay</span><b class="zh-t">${esc(c.b)}</b></button>`).join("");
+  const list=d.pts.map((p,i)=>{const r=gsrs[g][p.id],st=!r?"":r.r>=1?"ok":"bad";
+    return `<li><button class="r gp" data-gp="${p.id}"><span class="no">${i+1}</span><span class="t2">${esc(p.t)}</span><span class="pt">${esc(p.p)}</span><span class="st ${st}">${!r?"Mới":r.r>=1?"Đã nhớ":"Đang học"}</span></button></li>`}).join("");
+  el.innerHTML=head+`<div class="gstack">${hero}
+    <div class="panel"><h2>Cấp độ <small>${s.n} / ${s.t} điểm đã nhớ</small></h2><div class="levels">${lvs}</div></div>
+    <div class="panel"><h2>Trò chơi <small>${esc(cfg.label(gcur[g]))}</small></h2><div class="games">${games}</div></div>
+    ${d.cf.length?`<div class="panel"><h2>Dễ nhầm <small>Chạm để luyện từng cặp</small></h2><div class="cfs">${conf}<button class="cf all" data-gx="conf">Trộn tất cả</button></div></div>`:""}
+    <div class="panel"><h2>${d.pts.length} điểm ngữ pháp ${esc(cfg.label(gcur[g]))}</h2><ul class="rows glist">${list}</ul></div></div>`;
+}
+function exHtml(ex){return `<div class="gex">${ex.map(([z,py,v])=>`<div class="x"><button class="say" data-sayz="${esc(zj(z))}" aria-label="Nghe">${icon("vol","s")}</button><div><div class="z zh-t">${esc(zj(z))}</div><div class="py">${esc(pj(py))}</div><div class="v">${esc(v)}</div></div></div>`).join("")}</div>`}
+function pointHtml(p){return `<div class="gpt"><div class="gtitle">${esc(p.t)}</div><div class="pat zh-t">${esc(p.p)}</div><p class="gexp">${esc(p.e)}</p>${exHtml(p.ex)}</div>`}
+function openPoint(id){
+  const p=GLV[g].flatMap(gLvPts).find(x=>x.id===id);if(!p)return;
+  sheet(`<div class="sh"><h3>${esc(L().label(p.lv))} · Điểm ${+id.split("-")[1]}</h3><button class="iconbtn" data-close aria-label="Đóng">${icon("x")}</button></div>${pointHtml(p)}
+    <div class="acts"><button class="btn primary" data-gx="drill" data-id="${p.id}">${icon("play","s")}Luyện tập điểm này</button></div>`);
+}
+
+// ---------- grammar practice & games (shared overlay) ----------
+const X={open:false};
+function gxShow(label){X.open=true;$("gx").classList.add("open");document.body.style.overflow="hidden";$("gxLabel").textContent=label;$("gxScore").textContent="";$("gx").scrollTop=0}
+function gxClose(){X.open=false;clearInterval(X.tick);clearTimeout(X.to);$("gx").classList.remove("open");document.body.style.overflow="";try{speechSynthesis.cancel()}catch(e){}render()}
+function gxProg(pct){$("gxProg").style.width=Math.max(0,Math.min(100,pct))+"%"}
+function gxBody(h){$("gxBody").innerHTML=h}
+async function gxStart(kind,a){
+  closeSheet();
+  if(!GLV[g].length)return;
+  await gLoad(gcur[g]);const pts=gLvPts(gcur[g]),cfg=L();
+  clearInterval(X.tick);clearTimeout(X.to);
+  Object.assign(X,{kind,i:0,score:0,ok:0,miss:[],combo:0});
+  if(kind==="study"||kind==="drill"){
+    let items;
+    if(kind==="drill")items=[{p:GLV[g].flatMap(gLvPts).find(x=>x.id===a.id),isNew:false,learn:false}];
+    else if(a.more)items=pts.filter(p=>!gsrs[g][p.id]).slice(0,GNEW).map(p=>({p,isNew:true,learn:true}));
+    else items=[...gDueList().map(p=>({p,isNew:false,learn:false})),...gNewList().map(p=>({p,isNew:true,learn:true}))];
+    if(!items.length||!items[0].p){toast("Không còn điểm mới ở cấp này");return}
+    X.items=items;X.step=null;gxShow(kind==="drill"?"Luyện tập":"Học ngữ pháp hôm nay");studyNext();return;
+  }
+  if(kind==="conf"){
+    const cf=GR[g][gcur[g]].cf,list=a.i!=null?[cf[+a.i]]:cf;
+    X.items=shuffle(list.flatMap(c=>c.q.map(q=>({c,q})))).slice(0,a.i!=null?99:12);
+    gxShow(a.i!=null?`Dễ nhầm: ${list[0].a} / ${list[0].b}`:"Dễ nhầm: trộn tất cả");confNext();return;
+  }
+  gxShow(GAMES.find(x=>x.k===kind).n+" · "+cfg.label(gcur[g]));
+  ({tf:tfStart,hunt:huntStart,order:orderStart,match:matchStart})[kind](pts);
+}
+function gxEnd(title,lines,rec){
+  clearInterval(X.tick);gxProg(100);
+  const key=g+"-"+gcur[g]+"-"+X.kind;let isRec=false;
+  if(rec!=null){const b=gbest[key];if(b==null||(X.kind==="match"?rec<b:rec>b)){gbest[key]=rec;store("fc_gbest",gbest);isRec=b!=null||rec>0}}
+  const miss=X.miss.length?`<div class="gmiss"><h3>Xem lại</h3>${X.miss.slice(0,8).map(m=>`<div class="m"><div class="z zh-t">${esc(m.z)}</div><div class="v">${esc(m.v)}</div></div>`).join("")}</div>`:"";
+  gxBody(`<div class="endbox gend"><div class="seal2">${isRec?"★":"法"}</div><h2>${esc(title)}</h2><div class="muted">${lines}</div>${isRec?`<div class="rec">Kỷ lục mới!</div>`:""}${miss}
+    <div class="grade">${X.kind==="study"||X.kind==="drill"?`<button class="one" data-x="close">Xong</button>`:`<button class="no" data-x="again">Chơi lại</button><button class="yes" data-x="close">Xong</button>`}</div></div>`);
+}
+
+// study: (learn) → fill → order for each point, graded into the grammar schedule
+function studyNext(){
+  const it=X.items[X.i];
+  if(!it){gxEnd("Xong rồi",`Bạn đã học ${X.items.length} điểm ngữ pháp · đúng ${X.ok} / ${X.items.length * 2} bài.`,null);return}
+  gxProg(X.i/X.items.length*100);$("gxCount").textContent=`${X.i+1} / ${X.items.length}`;
+  if(!X.step)X.step=it.learn?"learn":"fill",X.itOk=true;
+  const p=it.p;
+  if(X.step==="learn"){gxBody(`<div class="gcard"><span class="tag">${it.isNew?"Điểm mới":"Xem lại"}</span>${pointHtml(p)}</div><div class="grade"><button class="one" data-x="learned">Tôi đã hiểu · làm bài</button></div>`);return}
+  if(X.step==="fill"){fillRender(p.f,p,"Chọn từ đúng điền vào chỗ trống");return}
+  if(X.step==="order"){orderRender(p.ex[X.i%p.ex.length],0,p);return}
+}
+function studyAfter(ok){
+  if(!ok)X.itOk=false;else X.ok++;
+  if(X.step==="fill"){X.step="order";studyNext();return}
+  const it=X.items[X.i];gGrade(it.p,X.itOk);X.step=null;X.i++;studyNext();
+}
+function fillRender(f,p,hint){
+  const [s,o,a]=f;X.cur={f,p};
+  gxBody(`<div class="gcard"><span class="tag">${esc(hint)}</span><div class="gq zh-t">${esc(zj(s)).replace("___",'<span class="blank">?</span>')}</div>
+    <div class="opts">${shuffle(o).map(x=>`<button data-opt="${esc(x)}" class="zh-t">${esc(zj(x))}</button>`).join("")}</div><div class="gfb" id="gfb"></div></div>`);
+}
+function fillPick(b){
+  if(X.cur.done)return;X.cur.done=true;const [s,o,a]=X.cur.f,ok=b.dataset.opt===a;
+  document.querySelectorAll("#gxBody [data-opt]").forEach(x=>{x.disabled=true;if(x.dataset.opt===a)x.classList.add("right")});if(!ok)b.classList.add("wrong");
+  $("gxBody").querySelector(".blank").textContent=zj(a);$("gxBody").querySelector(".blank").classList.add(ok?"right":"wrong");
+  const p=X.cur.p;
+  $("gfb").innerHTML=`<div class="res ${ok?"ok":"bad"}">${ok?"Chính xác":"Chưa đúng, đáp án là "+esc(zj(a))}</div>${p?`<div class="why">${esc(p.t)}: ${esc(p.e)}</div>`:""}<button class="btn primary next" data-x="next">Tiếp${icon("right","s")}</button>`;
+  X.cur.ok=ok;
+}
+// sentence ordering (study step and timed game)
+function orderRender(ex,secs,p){
+  const toks=ex[0].split(" "),pys=ex[1].split(" ");
+  const tiles=toks.map((z,i)=>({z,py:pys[i]||"",i})).filter(t=>!PUN.test(t.z));
+  let sh=shuffle(tiles);for(let n=0;n<5&&sh.map(t=>t.i).join()===tiles.map(t=>t.i).join();n++)sh=shuffle(tiles);
+  X.cur={ex,tiles,bank:sh,ans:[],done:false,p,secs,t0:Date.now()};
+  orderDraw();
+  if(secs){clearInterval(X.tick);X.tick=setInterval(()=>{const left=secs-(Date.now()-X.cur.t0)/1000;$("gxTime").style.width=Math.max(0,left/secs*100)+"%";if(left<=0&&!X.cur.done)orderCheck(true)},100)}
+}
+function orderDraw(){
+  const c=X.cur,tile=(t,w,k)=>`<button class="tile" data-${w}="${k}"><span class="zh-t">${esc(t.z)}</span><small>${esc(t.py)}</small></button>`;
+  gxBody(`<div class="gcard"><span class="tag">Xếp thành câu đúng</span>${c.secs?`<div class="gtime"><i id="gxTime"></i></div>`:""}<div class="gvi">${esc(c.ex[2])}</div>
+    <div class="ansline">${c.ans.map((t,k)=>tile(t,"back",k)).join("")||'<span class="ph">Chạm các khối bên dưới theo đúng thứ tự</span>'}</div>
+    <div class="bank">${c.bank.map((t,k)=>tile(t,"put",k)).join("")}</div>
+    <div class="gfb" id="gfb">${c.ans.length?`<button class="btn ghost sm" data-x="clear">Xếp lại</button>`:""}</div></div>`);
+}
+function orderTap(b){
+  const c=X.cur;if(c.done)return;
+  if(b.dataset.put!=null){c.ans.push(c.bank.splice(+b.dataset.put,1)[0])}else{c.bank.push(c.ans.splice(+b.dataset.back,1)[0])}
+  orderDraw();if(!c.bank.length)orderCheck(false);
+}
+function orderCheck(timeout){
+  const c=X.cur;c.done=true;clearInterval(X.tick);
+  const want=c.tiles.map(t=>t.z).join("|"),ok=!timeout&&c.ans.map(t=>t.z).join("|")===want,secs=(Date.now()-c.t0)/1000;
+  c.ok=ok;c.stars=ok?(!c.secs?0:secs<=c.secs/3?3:secs<=c.secs*2/3?2:1):0;
+  const line=$("gxBody").querySelector(".ansline");line.classList.add(ok?"right":"wrong");
+  $("gfb").innerHTML=`<div class="res ${ok?"ok":"bad"}">${ok?(c.secs?"Chính xác "+"★".repeat(c.stars)+"☆".repeat(3-c.stars):"Chính xác"):timeout?"Hết giờ":"Chưa đúng"}</div>
+    ${ok?"":`<div class="right-ans zh-t">${esc(zj(c.ex[0]))}</div><div class="why">${esc(pj(c.ex[1]))}</div>`}<button class="btn primary next" data-x="next">Tiếp${icon("right","s")}</button>`;
+}
+
+// game 1: 60-second true/false race
+function tfPool(pts){
+  const out=[];for(const p of pts){for(const e of p.ex)out.push({z:zj(e[0]),ok:true,v:e[2]});out.push({z:zj(p.er[0]),ok:false,v:"Sai. Đúng là: "+zj(p.er[2])+" · "+p.er[3]});out.push({z:zj(p.er[2]),ok:true,v:p.t});
+    out.push({z:zj(p.f[0].replace("___",p.f[2])),ok:true,v:p.t})}
+  return shuffle(out);
+}
+function tfStart(pts){
+  X.pool=tfPool(pts);X.t0=Date.now();X.dur=60;X.i=0;
+  X.tick=setInterval(()=>{const left=X.dur-(Date.now()-X.t0)/1000;gxProg(left/X.dur*100);$("gxCount").textContent=Math.ceil(Math.max(0,left))+" giây";if(left<=0)tfEnd()},100);
+  tfDraw();
+}
+const mult=()=>1+Math.min(3,Math.floor(X.combo/3));
+function tfDraw(){
+  if(X.i>=X.pool.length){X.pool=X.pool.concat(shuffle(X.pool))}
+  const q=X.pool[X.i];$("gxScore").textContent=`${X.score} điểm${mult()>1?" · x"+mult():""}`;
+  gxBody(`<div class="gcard tf" id="tfc"><span class="tag">Câu này đúng hay sai?</span><div class="gq big zh-t">${esc(q.z)}</div></div>
+    <div class="grade"><button class="no" data-tf="0"><span class="gt">Sai<kbd class="d-only">←</kbd></span></button><button class="yes" data-tf="1"><span class="gt">Đúng<kbd class="d-only">→</kbd></span></button></div>`);
+}
+function tfAnswer(yes){
+  if(X.kind!=="tf"||X.lock)return;const q=X.pool[X.i],ok=yes===q.ok;
+  if(ok){X.score+=10*mult();X.combo++;X.ok++}else{X.combo=0;X.miss.push(q)}
+  const c=$("tfc");c.classList.add(ok?"flash-ok":"flash-bad");X.lock=true;
+  X.to=setTimeout(()=>{X.lock=false;X.i++;if(X.open&&X.kind==="tf")tfDraw()},ok?220:650);
+}
+function tfEnd(){clearInterval(X.tick);clearTimeout(X.to);X.lock=false;gxEnd("Hết giờ!",`${X.score} điểm · đúng ${X.ok} / ${X.ok+X.miss.length} câu`,X.score)}
+
+// game 2: spot the error
+function huntStart(pts){X.items=shuffle(pts).slice(0,10);X.i=0;huntDraw()}
+function huntDraw(){
+  const p=X.items[X.i];if(!p){gxEnd("Hoàn thành",`Tìm đúng ${X.score} / ${X.items.length} lỗi sai`,X.score);return}
+  gxProg(X.i/X.items.length*100);$("gxCount").textContent=`${X.i+1} / ${X.items.length}`;$("gxScore").textContent=`${X.score} đúng`;
+  const w=p.er[0].split(" ");X.cur={p,done:false};
+  gxBody(`<div class="gcard"><span class="tag">Chạm vào chỗ sai trong câu</span><div class="chips">${w.map((z,i)=>PUN.test(z)?`<span class="pun">${esc(z)}</span>`:`<button class="chipz zh-t" data-hunt="${i}">${esc(z)}</button>`).join("")}</div><div class="gfb" id="gfb"></div></div>`);
+}
+function huntTap(b){
+  const c=X.cur;if(c.done)return;c.done=true;const i=+b.dataset.hunt,ok=i===c.p.er[1];
+  document.querySelectorAll("#gxBody [data-hunt]").forEach(x=>{x.disabled=true;if(+x.dataset.hunt===c.p.er[1])x.classList.add("right")});if(!ok)b.classList.add("wrong");
+  if(ok)X.score++;else X.miss.push({z:zj(c.p.er[2]),v:c.p.er[3]});
+  $("gfb").innerHTML=`<div class="res ${ok?"ok":"bad"}">${ok?"Bắt được lỗi!":"Chưa đúng chỗ"}</div><div class="right-ans zh-t">${esc(zj(c.p.er[2]))}</div><div class="why">${esc(c.p.er[3])}</div><button class="btn primary next" data-x="next">Tiếp${icon("right","s")}</button>`;
+}
+
+// game 3: timed sentence ordering
+function orderStart(pts){X.items=shuffle(pts).slice(0,8).map(p=>({p,ex:pick(p.ex)}));X.i=0;X.stars=0;orderGameNext()}
+function orderGameNext(){
+  const it=X.items[X.i];if(!it){gxEnd("Hoàn thành",`Bạn đạt ${X.stars} / ${X.items.length*3} sao`,X.stars);return}
+  gxProg(X.i/X.items.length*100);$("gxCount").textContent=`${X.i+1} / ${X.items.length}`;$("gxScore").textContent=`${X.stars} sao`;
+  const n=it.ex[0].split(" ").filter(z=>!PUN.test(z)).length;orderRender(it.ex,Math.max(15,n*5),it.p);
+}
+
+// game 4: memory match (point title ↔ example sentence)
+function matchStart(pts){
+  const pick6=shuffle(pts).slice(0,6);X.cards=shuffle(pick6.flatMap(p=>[{id:p.id,txt:p.t,k:"t"},{id:p.id,txt:zj(pick(p.ex)[0]),k:"z"}]));
+  X.open2=[];X.matched=new Set();X.moves=0;X.t0=Date.now();
+  X.tick=setInterval(()=>{$("gxCount").textContent=Math.floor((Date.now()-X.t0)/1000)+" giây"},500);matchDraw();
+}
+function matchDraw(){
+  $("gxScore").textContent=`${X.moves} lượt`;gxProg(X.matched.size/6*100);
+  gxBody(`<div class="mgrid">${X.cards.map((c,i)=>{const up=X.open2.includes(i)||X.matched.has(c.id);
+    return `<button class="mc${up?" up":""}${X.matched.has(c.id)?" done":""} ${c.k}" data-mc="${i}" ${X.matched.has(c.id)?"disabled":""}><span class="${c.k==="z"?"zh-t":""}">${up?esc(c.txt):"法"}</span></button>`}).join("")}</div>
+    <p class="muted center">Ghép tên điểm ngữ pháp với câu ví dụ đúng của nó</p>`);
+}
+function matchTap(b){
+  const i=+b.dataset.mc;if(X.lock||X.open2.includes(i))return;X.open2.push(i);
+  if(X.open2.length===2){X.moves++;const [a,c]=X.open2.map(n=>X.cards[n]);
+    if(a.id===c.id&&a.k!==c.k){X.matched.add(a.id);X.open2=[];if(X.matched.size===6){matchDraw();setTimeout(()=>gxEnd("Ghép xong!",`${X.moves} lượt · ${Math.floor((Date.now()-X.t0)/1000)} giây`,X.moves),400);return}}
+    else{X.lock=true;matchDraw();X.to=setTimeout(()=>{X.lock=false;X.open2=[];if(X.open&&X.kind==="match")matchDraw()},900);return}}
+  matchDraw();
+}
+
+// confusable pairs
+function confNext(){
+  const it=X.items[X.i];if(!it){gxEnd("Xong rồi",`Đúng ${X.score} / ${X.items.length} câu`,null);return}
+  gxProg(X.i/X.items.length*100);$("gxCount").textContent=`${X.i+1} / ${X.items.length}`;
+  X.cur={f:[it.q[0],[it.c.a,it.c.b],it.q[1]],p:{t:`${it.c.a} hay ${it.c.b}`,e:it.c.e}};
+  fillRender(X.cur.f,X.cur.p,"Chọn từ đúng");
+}
+
+// overlay events
+$("gxClose").onclick=gxClose;
+$("gxBody").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b||b.disabled)return;
+  if(b.dataset.sayz){speak(b.dataset.sayz);return}
+  const x=b.dataset.x;
+  if(x==="close"){gxClose();return}
+  if(x==="again"){gxStart(X.kind,{});return}
+  if(x==="learned"){X.step="fill";studyNext();return}
+  if(x==="clear"){const c=X.cur;c.bank=c.bank.concat(c.ans);c.ans=[];orderDraw();return}
+  if(x==="next"){
+    if(X.kind==="study"||X.kind==="drill")studyAfter(X.cur.ok);
+    else if(X.kind==="hunt"){X.i++;huntDraw()}
+    else if(X.kind==="order"){X.stars+=X.cur.stars;if(!X.cur.ok)X.miss.push({z:zj(X.cur.ex[0]),v:X.cur.ex[2]});X.i++;orderGameNext()}
+    else if(X.kind==="conf"){if(X.cur.ok)X.score++;else X.miss.push({z:zj(X.cur.f[0].replace("___",X.cur.f[2])),v:X.cur.p.e});X.i++;confNext()}
+    return;
+  }
+  if(b.dataset.opt!=null){fillPick(b);return}
+  if(b.dataset.put!=null||b.dataset.back!=null){orderTap(b);return}
+  if(b.dataset.tf!=null){tfAnswer(b.dataset.tf==="1");return}
+  if(b.dataset.hunt!=null){huntTap(b);return}
+  if(b.dataset.mc!=null){matchTap(b);return}
+});
+function gxKey(e){
+  if(e.key==="Escape"){gxClose();return}
+  if(X.kind==="tf"){if(e.key==="ArrowLeft"||e.key==="1")tfAnswer(false);else if(e.key==="ArrowRight"||e.key==="2")tfAnswer(true);return}
+  if(e.key==="Enter"){const n=$("gxBody").querySelector('[data-x="next"],[data-x="learned"]');if(n){e.preventDefault();n.click()}return}
+  if(/^[1-4]$/.test(e.key)){const o=$("gxBody").querySelectorAll("[data-opt]:not(:disabled)")[+e.key-1];if(o)o.click()}
+}
+
 // ---------- boot ----------
 function boot(){
   const l=g;render();
   loadLevel(l,cur[l]).then(()=>{if(g===l&&!S.open)render()});
+  if(GLV[l].length)gLoad(gcur[l],l).then(()=>{if(g===l&&!S.open&&!X.open)render()}).catch(()=>{});
   if(Object.values(srs[l]).some(r=>!r.lv))loadAll(l).then(()=>{if(g===l&&!S.open)render()});
 }
 const h0=location.hash.slice(1);
