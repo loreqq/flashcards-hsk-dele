@@ -864,7 +864,7 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(LANG
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
 // ---------- grammar ----------
-const GLV={zh:["1","2"],es:[]}; // levels whose grammar data exists
+const GLV={zh:["1","2","3"],es:[]}; // levels whose grammar data exists
 const GR={zh:{},es:{}};
 const gsrs={zh:load("fc_gsrs_zh",{}),es:load("fc_gsrs_es",{})};
 const gbest=load("fc_gbest",{});
