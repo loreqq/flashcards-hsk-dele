@@ -864,7 +864,9 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(LANG
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
 // ---------- grammar ----------
-const GLV={zh:["1","2","3","4","5","6"],es:[]}; // levels whose grammar data exists
+const GLV={zh:["1","2","3","4","5","6","7"],es:[]};
+const gLab=k=>g==="zh"&&k==="7"?"HSK 7–9":L().label(k); // HSK 7-9 share one grammar list, stored under key "7"
+const gLevels=()=>g==="zh"?L().levels.filter(k=>k!=="8"&&k!=="9"):L().levels; // levels whose grammar data exists
 const GR={zh:{},es:{}};
 const gsrs={zh:load("fc_gsrs_zh",{}),es:load("fc_gsrs_es",{})};
 const gbest=load("fc_gbest",{});
@@ -911,27 +913,27 @@ function renderGrammar(){
   if(!GR[g][gcur[g]]){el.innerHTML=head+`<div class="panel empty">Đang tải…</div>`;gLoad(gcur[g]).then(()=>{if(view==="grammar")renderGrammar()}).catch(()=>{el.innerHTML=head+`<div class="panel empty">Không tải được dữ liệu ngữ pháp. Kiểm tra kết nối rồi thử lại.</div>`});return}
   const due=gDueList(),fresh=gNewList(),all=due.length+fresh.length,d=GR[g][gcur[g]],s=gStat(gcur[g]);
   const hero=all?`<div class="today" data-seal="法"><div class="row"><div><div class="n">${all}<small>điểm ngữ pháp hôm nay</small></div>
-      <div class="meta"><span>${icon("review","s")}${due.length} ôn tập</span><span>${icon("book","s")}${fresh.length} điểm mới · ${esc(cfg.label(gcur[g]))}</span></div></div>
+      <div class="meta"><span>${icon("review","s")}${due.length} ôn tập</span><span>${icon("book","s")}${fresh.length} điểm mới · ${esc(gLab(gcur[g]))}</span></div></div>
       <div class="acts"><button class="btn primary" data-gx="study">${icon("play","s")}Học ngữ pháp</button></div></div></div>`
     :`<div class="today done" data-seal="法"><div class="row"><div><div class="n">Xong ngữ pháp hôm nay</div><div class="meta"><span>Mỗi ngày học ${GNEW} điểm mới, cộng các điểm đến hạn ôn</span></div></div>
       <div class="acts"><button class="btn primary" data-gx="study" data-more="1">${icon("plus","s")}Học thêm ${GNEW} điểm</button></div></div></div>`;
-  const lvs=cfg.levels.map(k=>{const has=GLV[g].includes(k),st=has&&GR[g][k]?gStat(k):null;
-    return `<button class="lv${k===gcur[g]?" current":""}${has?"":" soon"}" data-glv="${k}" style="--lc:${lc(k)}" ${has?"":"disabled"}><b>${esc(cfg.label(k))}</b><small>${has?(st?`${st.n} / ${st.t} điểm`:"…"):"Sắp có"}</small><div class="bar"><i style="width:${st&&st.t?Math.max(st.n?2:0,st.n/st.t*100):0}%"></i></div></button>`}).join("");
+  const lvs=gLevels().map(k=>{const has=GLV[g].includes(k),st=has&&GR[g][k]?gStat(k):null;
+    return `<button class="lv${k===gcur[g]?" current":""}${has?"":" soon"}" data-glv="${k}" style="--lc:${lc(k)}" ${has?"":"disabled"}><b>${esc(gLab(k))}</b><small>${has?(st?`${st.n} / ${st.t} điểm`:"…"):"Sắp có"}</small><div class="bar"><i style="width:${st&&st.t?Math.max(st.n?2:0,st.n/st.t*100):0}%"></i></div></button>`}).join("");
   const games=GAMES.map(x=>`<button class="game" data-gx="${x.k}"><span class="gi">${icon(x.ic)}</span><b>${x.n}</b><small>${x.d}</small><em>${bestTxt(x.k)}</em></button>`).join("");
   const conf=d.cf.map((c,i)=>`<button class="cf" data-gx="conf" data-i="${i}"><b class="zh-t">${esc(c.a)}</b><span>hay</span><b class="zh-t">${esc(c.b)}</b></button>`).join("");
   const list=d.pts.map((p,i)=>{const r=gsrs[g][p.id],st=!r?"":r.r>=1?"ok":"bad";
     return `<li><button class="r gp" data-gp="${p.id}"><span class="no">${i+1}</span><span class="t2">${esc(p.t)}</span><span class="pt">${esc(p.p)}</span><span class="st ${st}">${!r?"Mới":r.r>=1?"Đã nhớ":"Đang học"}</span></button></li>`}).join("");
   el.innerHTML=head+`<div class="gstack">${hero}
     <div class="panel"><h2>Cấp độ <small>${s.n} / ${s.t} điểm đã nhớ</small></h2><div class="levels">${lvs}</div></div>
-    <div class="panel"><h2>Trò chơi <small>${esc(cfg.label(gcur[g]))}</small></h2><div class="games">${games}</div></div>
+    <div class="panel"><h2>Trò chơi <small>${esc(gLab(gcur[g]))}</small></h2><div class="games">${games}</div></div>
     ${d.cf.length?`<div class="panel"><h2>Dễ nhầm <small>Chạm để luyện từng cặp</small></h2><div class="cfs">${conf}<button class="cf all" data-gx="conf">Trộn tất cả</button></div></div>`:""}
-    <div class="panel"><h2>${d.pts.length} điểm ngữ pháp ${esc(cfg.label(gcur[g]))}</h2><ul class="rows glist">${list}</ul></div></div>`;
+    <div class="panel"><h2>${d.pts.length} điểm ngữ pháp ${esc(gLab(gcur[g]))}</h2><ul class="rows glist">${list}</ul></div></div>`;
 }
 function exHtml(ex){return `<div class="gex">${ex.map(([z,py,v])=>`<div class="x"><button class="say" data-sayz="${esc(zj(z))}" aria-label="Nghe">${icon("vol","s")}</button><div><div class="z zh-t">${esc(zj(z))}</div><div class="py">${esc(pj(py))}</div><div class="v">${esc(v)}</div></div></div>`).join("")}</div>`}
 function pointHtml(p){return `<div class="gpt"><div class="gtitle">${esc(p.t)}</div><div class="pat zh-t">${esc(p.p)}</div><p class="gexp">${esc(p.e)}</p>${exHtml(p.ex)}</div>`}
 function openPoint(id){
   const p=GLV[g].flatMap(gLvPts).find(x=>x.id===id);if(!p)return;
-  sheet(`<div class="sh"><h3>${esc(L().label(p.lv))} · Điểm ${+id.split("-")[1]}</h3><button class="iconbtn" data-close aria-label="Đóng">${icon("x")}</button></div>${pointHtml(p)}
+  sheet(`<div class="sh"><h3>${esc(gLab(p.lv))} · Điểm ${+id.split("-")[1]}</h3><button class="iconbtn" data-close aria-label="Đóng">${icon("x")}</button></div>${pointHtml(p)}
     <div class="acts"><button class="btn primary" data-gx="drill" data-id="${p.id}">${icon("play","s")}Luyện tập điểm này</button></div>`);
 }
 
@@ -960,7 +962,7 @@ async function gxStart(kind,a){
     X.items=shuffle(list.flatMap(c=>c.q.map(q=>({c,q})))).slice(0,a.i!=null?99:12);
     gxShow(a.i!=null?`Dễ nhầm: ${list[0].a} / ${list[0].b}`:"Dễ nhầm: trộn tất cả");confNext();return;
   }
-  gxShow(GAMES.find(x=>x.k===kind).n+" · "+cfg.label(gcur[g]));
+  gxShow(GAMES.find(x=>x.k===kind).n+" · "+gLab(gcur[g]));
   ({tf:tfStart,hunt:huntStart,order:orderStart,match:matchStart})[kind](pts);
 }
 function gxEnd(title,lines,rec){
