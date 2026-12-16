@@ -864,7 +864,7 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(LANG
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
 // ---------- grammar ----------
-const GLV={zh:["1"],es:[]}; // levels whose grammar data exists
+const GLV={zh:["1","2"],es:[]}; // levels whose grammar data exists
 const GR={zh:{},es:{}};
 const gsrs={zh:load("fc_gsrs_zh",{}),es:load("fc_gsrs_es",{})};
 const gbest=load("fc_gbest",{});
@@ -1142,7 +1142,7 @@ function gxKey(e){
 function boot(){
   const l=g;render();
   loadLevel(l,cur[l]).then(()=>{if(g===l&&!S.open)render()});
-  if(GLV[l].length)gLoad(gcur[l],l).then(()=>{if(g===l&&!S.open&&!X.open)render()}).catch(()=>{});
+  if(GLV[l].length)Promise.all(GLV[l].map(k=>gLoad(k,l))).then(()=>{if(g===l&&!S.open&&!X.open)render()}).catch(()=>{});
   if(Object.values(srs[l]).some(r=>!r.lv))loadAll(l).then(()=>{if(g===l&&!S.open)render()});
 }
 const h0=location.hash.slice(1);
