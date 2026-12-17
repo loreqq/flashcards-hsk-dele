@@ -864,7 +864,7 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(LANG
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
 // ---------- grammar ----------
-const GLV={zh:["1","2","3","4","5","6","7"],es:["A1"]};
+const GLV={zh:["1","2","3","4","5","6","7"],es:["A1","A2"]};
 const gLab=k=>g==="zh"&&k==="7"?"HSK 7–9":L().label(k); // HSK 7-9 share one grammar list, stored under key "7"
 const gLevels=()=>g==="zh"?L().levels.filter(k=>k!=="8"&&k!=="9"):L().levels; // levels whose grammar data exists
 const GR={zh:{},es:{}};
