@@ -32,7 +32,7 @@ input::placeholder,textarea::placeholder{color:#968f86!important;-webkit-text-fi
 :focus-visible{outline:2px solid var(--pink);outline-offset:2px;border-radius:8px}
 .ic{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .ic.s{width:18px;height:18px}
-.zh-t{font-family:var(--zh)}
+.zh-t{font-family:var(--zh)}body.es .zh-t{font-family:inherit}
 kbd{font:600 11px/1 var(--sans);border:1px solid currentColor;border-radius:5px;padding:2px 5px;opacity:.55;margin-left:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -509,7 +509,7 @@ function go(v){
   render();window.scrollTo(0,0);
   if(v==="search")openSearch();
 }
-function setLang(l){if(!LANGS[l]||l===g)return;g=l;store("fc_lang",g);$("res").innerHTML="";$("q").value="";boot();if(view==="search")openSearch()}
+function setLang(l){if(!LANGS[l]||l===g)return;g=l;document.body.classList.toggle("es",g==="es");store("fc_lang",g);$("res").innerHTML="";$("q").value="";boot();if(view==="search")openSearch()}
 function langsHtml(){return Object.entries(LANGS).map(([k,x])=>`<button data-lang="${k}" class="${k===g?"on":""}" aria-pressed="${k===g}">${x.name}</button>`).join("")}
 function chrome(){
   document.querySelectorAll("[data-langs]").forEach(el=>el.innerHTML=langsHtml());
@@ -864,19 +864,20 @@ window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(LANG
 try{speechSynthesis.getVoices();speechSynthesis.onvoiceschanged=()=>{}}catch(e){}
 
 // ---------- grammar ----------
-const GLV={zh:["1","2","3","4","5","6","7"],es:[]};
+const GLV={zh:["1","2","3","4","5","6","7"],es:["A1"]};
 const gLab=k=>g==="zh"&&k==="7"?"HSK 7–9":L().label(k); // HSK 7-9 share one grammar list, stored under key "7"
 const gLevels=()=>g==="zh"?L().levels.filter(k=>k!=="8"&&k!=="9"):L().levels; // levels whose grammar data exists
 const GR={zh:{},es:{}};
 const gsrs={zh:load("fc_gsrs_zh",{}),es:load("fc_gsrs_es",{})};
 const gbest=load("fc_gbest",{});
-const gcur={zh:String(load("fc_glvl_zh","1")),es:"A1"};
+const gcur={zh:String(load("fc_glvl_zh","1")),es:String(load("fc_glvl_es","A1"))};
 if(!GLV.zh.includes(gcur.zh))gcur.zh="1";
+if(!GLV.es.includes(gcur.es))gcur.es="A1";
 const GNEW=3; // new grammar points per day
-const PUN=/^[，。？！：；、]$/;
+const PUN=/^[，。？！：；、,.?!:;¿¡…—]$/;
 const saveG=()=>store("fc_gsrs_"+g,gsrs[g]);
 const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const zj=s=>s.split(" ").join("");
+const zj=s=>g==="zh"?s.split(" ").join(""):s.replace(/ ([,.?!:;…])/g,"$1").replace(/([¿¡]) /g,"$1"); // Spanish keeps spaces between words
 const pj=s=>s.replace(/ ?([，。？！：；、])/g,m=>({"，":",","。":".","？":"?","！":"!","：":":","；":";","、":","})[m.trim()]);
 function gLoad(k,l=g){
   if(GR[l][k])return Promise.resolve(GR[l][k]);
@@ -920,7 +921,7 @@ function renderGrammar(){
   const lvs=gLevels().map(k=>{const has=GLV[g].includes(k),st=has&&GR[g][k]?gStat(k):null;
     return `<button class="lv${k===gcur[g]?" current":""}${has?"":" soon"}" data-glv="${k}" style="--lc:${lc(k)}" ${has?"":"disabled"}><b>${esc(gLab(k))}</b><small>${has?(st?`${st.n} / ${st.t} điểm`:"…"):"Sắp có"}</small><div class="bar"><i style="width:${st&&st.t?Math.max(st.n?2:0,st.n/st.t*100):0}%"></i></div></button>`}).join("");
   const games=GAMES.map(x=>`<button class="game" data-gx="${x.k}"><span class="gi">${icon(x.ic)}</span><b>${x.n}</b><small>${x.d}</small><em>${bestTxt(x.k)}</em></button>`).join("");
-  const conf=d.cf.map((c,i)=>`<button class="cf" data-gx="conf" data-i="${i}"><b class="zh-t">${esc(c.a)}</b><span>hay</span><b class="zh-t">${esc(c.b)}</b></button>`).join("");
+  const conf=d.cf.map((c,i)=>`<button class="cf" data-gx="conf" data-i="${i}"><b class="zh-t">${esc(c.a)}</b><span>${g==="es"?"/":"hay"}</span><b class="zh-t">${esc(c.b)}</b></button>`).join("");
   const list=d.pts.map((p,i)=>{const r=gsrs[g][p.id],st=!r?"":r.r>=1?"ok":"bad";
     return `<li><button class="r gp" data-gp="${p.id}"><span class="no">${i+1}</span><span class="t2">${esc(p.t)}</span><span class="pt">${esc(p.p)}</span><span class="st ${st}">${!r?"Mới":r.r>=1?"Đã nhớ":"Đang học"}</span></button></li>`}).join("");
   el.innerHTML=head+`<div class="gstack">${hero}
@@ -929,7 +930,7 @@ function renderGrammar(){
     ${d.cf.length?`<div class="panel"><h2>Dễ nhầm <small>Chạm để luyện từng cặp</small></h2><div class="cfs">${conf}<button class="cf all" data-gx="conf">Trộn tất cả</button></div></div>`:""}
     <div class="panel"><h2>${d.pts.length} điểm ngữ pháp ${esc(gLab(gcur[g]))}</h2><ul class="rows glist">${list}</ul></div></div>`;
 }
-function exHtml(ex){return `<div class="gex">${ex.map(([z,py,v])=>`<div class="x"><button class="say" data-sayz="${esc(zj(z))}" aria-label="Nghe">${icon("vol","s")}</button><div><div class="z zh-t">${esc(zj(z))}</div><div class="py">${esc(pj(py))}</div><div class="v">${esc(v)}</div></div></div>`).join("")}</div>`}
+function exHtml(ex){return `<div class="gex">${ex.map(([z,py,v])=>`<div class="x"><button class="say" data-sayz="${esc(zj(z))}" aria-label="Nghe">${icon("vol","s")}</button><div><div class="z zh-t">${esc(zj(z))}</div>${py?`<div class="py">${esc(pj(py))}</div>`:""}<div class="v">${esc(v)}</div></div></div>`).join("")}</div>`}
 function pointHtml(p){return `<div class="gpt"><div class="gtitle">${esc(p.t)}</div><div class="pat zh-t">${esc(p.p)}</div><p class="gexp">${esc(p.e)}</p>${exHtml(p.ex)}</div>`}
 function openPoint(id){
   const p=GLV[g].flatMap(gLvPts).find(x=>x.id===id);if(!p)return;
@@ -1091,7 +1092,7 @@ function matchStart(pts){
 function matchDraw(){
   $("gxScore").textContent=`${X.moves} lượt`;gxProg(X.matched.size/6*100);
   gxBody(`<div class="mgrid">${X.cards.map((c,i)=>{const up=X.open2.includes(i)||X.matched.has(c.id);
-    return `<button class="mc${up?" up":""}${X.matched.has(c.id)?" done":""} ${c.k}" data-mc="${i}" ${X.matched.has(c.id)?"disabled":""}><span class="${c.k==="z"?"zh-t":""}">${up?esc(c.txt):"法"}</span></button>`}).join("")}</div>
+    return `<button class="mc${up?" up":""}${X.matched.has(c.id)?" done":""} ${c.k}" data-mc="${i}" ${X.matched.has(c.id)?"disabled":""}><span class="${c.k==="z"?"zh-t":""}">${up?esc(c.txt):g==="zh"?"法":"Ñ"}</span></button>`}).join("")}</div>
     <p class="muted center">Ghép tên điểm ngữ pháp với câu ví dụ đúng của nó</p>`);
 }
 function matchTap(b){
@@ -1106,7 +1107,7 @@ function matchTap(b){
 function confNext(){
   const it=X.items[X.i];if(!it){gxEnd("Xong rồi",`Đúng ${X.score} / ${X.items.length} câu`,null);return}
   gxProg(X.i/X.items.length*100);$("gxCount").textContent=`${X.i+1} / ${X.items.length}`;
-  X.cur={f:[it.q[0],[it.c.a,it.c.b],it.q[1]],p:{t:`${it.c.a} hay ${it.c.b}`,e:it.c.e}};
+  X.cur={f:[it.q[0],[it.c.a,it.c.b],it.q[1]],p:{t:`${it.c.a} ${g==="es"?"/":"hay"} ${it.c.b}`,e:it.c.e}};
   fillRender(X.cur.f,X.cur.p,"Chọn từ đúng");
 }
 
@@ -1141,7 +1142,7 @@ function gxKey(e){
 }
 
 // ---------- boot ----------
-function boot(){
+function boot(){document.body.classList.toggle("es",g==="es");
   const l=g;render();
   loadLevel(l,cur[l]).then(()=>{if(g===l&&!S.open)render()});
   if(GLV[l].length)Promise.all(GLV[l].map(k=>gLoad(k,l))).then(()=>{if(g===l&&!S.open&&!X.open)render()}).catch(()=>{});
